@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafeCompanion Foundation — Safety, support, and care for the people we love</title>
+<meta name="description" content="SafeCompanion Foundation empowers women and seniors through safety technology, community support, education, and compassionate care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FBF7F4;
+    --surface: #FFFFFF;
+    --surface-2: #F4ECE6;
+    --text: #241C36;
+    --muted: #6E6480;
+    --primary: #7B5BAF;
+    --primary-soft: #EEE6FA;
+    --secondary: #3DA39E;
+    --secondary-soft: #DCF1EF;
+    --accent: #E89B6B;
+    --accent-soft: #FBE9DA;
+    --donate: #D63E5C;
+    --donate-hover: #B82E48;
+    --border: rgba(36, 28, 54, 0.08);
+    --shadow-sm: 0 2px 8px rgba(36, 28, 54, 0.06);
+    --shadow-md: 0 12px 32px rgba(36, 28, 54, 0.10);
+    --shadow-lg: 0 24px 64px rgba(36, 28, 54, 0.14);
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --container: 1180px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0;
+    color: var(--text);
+  }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); font-weight: 500; }
+  h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); font-weight: 500; }
+  h3 { font-size: 1.35rem; font-weight: 600; }
+  p { margin: 0 0 1rem; color: var(--text); }
+  .muted { color: var(--muted); }
+
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ============ NAV ============ */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(251, 247, 244, 0.78);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    max-width: var(--container);
+    margin: 0 auto;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+  .nav-links a {
+    padding: 10px 16px;
+    border-radius: 100px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .nav-links a:hover { background: var(--surface-2); }
+  .nav-links a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .donate-btn {
+    background: var(--donate);
+    color: #fff !important;
+    padding: 12px 22px !important;
+    border-radius: 100px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 6px 18px rgba(214, 62, 92, 0.35);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease !important;
+  }
+  .donate-btn:hover {
+    background: var(--donate-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(214, 62, 92, 0.45);
+  }
+  .menu-toggle { display: none; padding: 8px; border-radius: 10px; }
+  .menu-toggle:hover { background: var(--surface-2); }
+
+  @media (max-width: 820px) {
+    .nav-links {
+      position: absolute;
+      top: 72px;
+      right: 16px;
+      flex-direction: column;
+      align-items: stretch;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      min-width: 220px;
+      display: none;
+    }
+    .nav-links.open { display: flex; }
+    .menu-toggle { display: grid; place-items: center; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    padding: clamp(64px, 9vw, 120px) 0 clamp(48px, 8vw, 100px);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(900px 500px at 12% 8%, rgba(123, 91, 175, 0.18), transparent 60%),
+      radial-gradient(700px 400px at 88% 30%, rgba(61, 163, 158, 0.16), transparent 65%),
+      radial-gradient(500px 350px at 50% 100%, rgba(232, 155, 107, 0.14), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 56px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 900px) { .hero-inner { grid-template-columns: 1fr; gap: 32px; } }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--muted);
+    box-shadow: var(--shadow-sm);
+  }
+  .eyebrow .dot {
+    width: 8px; height: 8px;
+    background: var(--secondary);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(61, 163, 158, 0.22);
+  }
+  .hero h1 { margin: 22px 0 18px; }
+  .hero h1 .accent-word { font-style: italic; color: var(--primary); font-weight: 500; }
+  .hero p.lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 32px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--text);
+    color: #fff;
+    box-shadow: var(--shadow-md);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .btn-ghost {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .btn-ghost:hover { background: var(--surface-2); }
+  .btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 48px;
+    max-width: 540px;
+  }
+  .stat .num {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .stat .label { font-size: 0.85rem; color: var(--muted); }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1 / 1.02;
+    max-width: 520px;
+    margin-left: auto;
+  }
+  .hero-card {
+    position: absolute;
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+  }
+  .hero-main-img {
+    inset: 0;
+    z-index: 1;
+  }
+  .hero-main-img img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .hero-floating-svg {
+    position: absolute;
+    width: 220px;
+    bottom: -30px;
+    left: -36px;
+    z-index: 2;
+    padding: 22px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+  .hero-floating-svg .label-top {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .hero-floating-svg .label-val {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--text);
+  }
+  .hero-floating-badge {
+    position: absolute;
+    top: -18px;
+    right: -10px;
+    z-index: 2;
+    padding: 14px 20px;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+  @media (max-width: 540px) {
+    .hero-floating-svg { width: 180px; bottom: -18px; left: -12px; padding: 16px; }
+    .hero-floating-svg .label-val { font-size: 1.2rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ============ SECTION GENERICS ============ */
+  section { padding: clamp(72px, 8vw, 112px) 0; position: relative; }
+  .section-head {
+    max-width: 720px;
+    margin-bottom: 56px;
+  }
+  .section-eyebrow {
+    display: inline-block;
+    color: var(--secondary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  .section-head p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-top: 16px;
+  }
+
+  /* ============ PROBLEM ============ */
+  .problem { background: var(--surface-2); }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 860px) { .problem-grid { grid-template-columns: 1fr; } }
+  .problem-card {
+    background: var(--surface);
+    padding: 32px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .problem-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .problem-card .icon-wrap {
+    width: 52px; height: 52px;
+    display: grid; place-items: center;
+    background: var(--primary-soft);
+    border-radius: 14px;
+    margin-bottom: 20px;
+    color: var(--primary);
+  }
+  .problem-card h3 { margin-bottom: 10px; }
+  .problem-card p { color: var(--muted); margin: 0; font-size: 0.97rem; }
+
+  /* ============ EVOLUTION ============ */
+  .evolution-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  @media (max-width: 900px) { .evolution-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .evolution-illus {
+    background: linear-gradient(135deg, var(--primary-soft), var(--secondary-soft));
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-md);
+  }
+  .evolution-illus svg { width: 100%; height: auto; max-width: 360px; }
+
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li {
+    position: relative;
+    padding-left: 56px;
+    padding-bottom: 28px;
+  }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li::before {
+    content: "";
+    position: absolute;
+    left: 17px;
+    top: 32px;
+    bottom: -10px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--primary), transparent);
+  }
+  .timeline li:last-child::before { display: none; }
+  .timeline .step-num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    background: var(--text);
+    color: #fff;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .timeline h4 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 6px; }
+  .timeline p { color: var(--muted); font-size: 0.97rem; margin: 0; }
+
+  /* ============ PROGRAMS ============ */
+  .programs { background: var(--surface-2); }
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 980px) { .programs-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .programs-grid { grid-template-columns: 1fr; } }
+  .program-card {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .program-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .program-card .img-wrap {
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    position: relative;
+  }
+  .program-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .program-card:hover img { transform: scale(1.06); }
+  .program-card .tag {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .program-card .body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+  .program-card h3 { margin-bottom: 10px; }
+  .program-card p { color: var(--muted); font-size: 0.95rem; margin: 0 0 18px; flex: 1; }
+  .program-card .meta {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .program-card .meta strong { color: var(--text); }
+
+  /* ============ IMPACT ============ */
+  .impact-wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 48px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) { .impact-wrap { grid-template-columns: 1fr; } }
+
+  .impact-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .impact-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .impact-stat .num {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .impact-stat .label { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+  .impact-goals { list-style: none; padding: 0; margin: 0; }
+  .impact-goals li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .impact-goals li:last-child { border-bottom: none; }
+  .check-icon {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    background: var(--secondary-soft);
+    color: var(--secondary);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    margin-top: 2px;
+  }
+  .impact-photo {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+  }
+  .impact-photo img { width: 100%; height: 100%; object-fit: cover; min-height: 320px; }
+  .impact-photo .overlay-quote {
+    position: absolute;
+    bottom: 24px; left: 24px; right: 24px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    padding: 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+  }
+  .impact-photo .overlay-quote p {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .impact-photo .overlay-quote span {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* ============ FOUNDER ============ */
+  .founder-wrap {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
+    align-items: center;
+    background: var(--surface);
+    padding: 48px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  @media (max-width: 820px) {
+    .founder-wrap { grid-template-columns: 1fr; padding: 32px; gap: 32px; text-align: center; }
+    .founder-photo { margin: 0 auto; }
+  }
+  .founder-photo {
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--primary-soft), var(--accent-soft));
+    border: 6px solid var(--surface);
+    box-shadow: var(--shadow-md);
+    display: grid;
+    place-items: center;
+  }
+  .founder-photo img, .founder-photo svg { width: 100%; height: 100%; object-fit: cover; }
+  .founder-info .role {
+    color: var(--secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+  }
+  .founder-info h2 { margin-bottom: 14px; }
+  .founder-info .meta-row {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px;
+  }
+  @media (max-width: 820px) { .founder-info .meta-row { justify-content: center; } }
+  .founder-info .meta-tag {
+    background: var(--surface-2);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ============ CONTACT ============ */
+  .contact-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .contact-wrap { grid-template-columns: 1fr; } }
+  .contact-info p { color: var(--muted); margin-bottom: 24px; }
+  .contact-email-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .contact-email-card .icon {
+    width: 48px; height: 48px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 14px;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .contact-email-card .label-small { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+  .contact-email-card .email-val { font-family: var(--font-display); font-size: 1.05rem; color: var(--text); word-break: break-all; }
+
+  form.contact-form {
+    background: var(--surface);
+    padding: 36px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+  .field label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.98rem;
+    color: var(--text);
+    background: var(--bg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+  .field textarea { resize: vertical; min-height: 130px; font-family: inherit; }
+  .form-error {
+    color: var(--donate);
+    font-size: 0.82rem;
+    margin-top: 6px;
+    display: none;
+  }
+  .field.has-error .form-error { display: block; }
+  .field.has-error input, .field.has-error textarea {
+    border-color: var(--donate);
+  }
+  .form-submit {
+    background: var(--text);
+    color: #fff;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    margin-top: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    box-shadow: var(--shadow-md);
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+  /* ============ DONATE ============ */
+  .donate-section {
+    background: linear-gradient(135deg, #2D1F4A 0%, #4A2F6C 50%, #7B5BAF 100%);
+    color: #fff;
+    border-radius: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .donate-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(600px 400px at 80% 20%, rgba(232, 155, 107, 0.20), transparent 60%),
+      radial-gradient(500px 300px at 10% 80%, rgba(61, 163, 158, 0.18), transparent 60%);
+    pointer-events: none;
+  }
+  .donate-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  @media (max-width: 900px) { .donate-wrap { grid-template-columns: 1fr; } }
+  .donate-section h2 { color: #fff; }
+  .donate-section .section-head p { color: rgba(255, 255, 255, 0.75); }
+  .donate-section .section-eyebrow { color: var(--accent); }
+  .donate-graphic {
+    display: grid;
+    place-items: center;
+  }
+  .donate-graphic svg { width: 100%; height: auto; max-width: 360px; }
+
+  .donate-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 36px;
+  }
+  .donate-card h3 { color: #fff; margin-bottom: 18px; }
+  .amount-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 480px) { .amount-grid { grid-template-columns: repeat(2, 1fr); } }
+  .amount-option {
+    padding: 16px 8px;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: #fff;
+    font-weight: 600;
+    font-size: 1.05rem;
+    font-family: var(--font-display);
+    transition: all 0.2s ease;
+  }
+  .amount-option:hover { background: rgba(255, 255, 255, 0.08); }
+  .amount-option.active {
+    background: var(--donate);
+    border-color: var(--donate);
+    box-shadow: 0 8px 20px rgba(214, 62, 92, 0.45);
+  }
+  .custom-amount {
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-sm);
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    margin-bottom: 18px;
+  }
+  .custom-amount::placeholder { color: rgba(255, 255, 255, 0.5); }
+  .custom-amount:focus { outline: none; border-color: var(--accent); }
+  .donate-continue {
+    width: 100%;
+    background: var(--donate);
+    color: #fff;
+    padding: 16px 24px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    box-shadow: 0 8px 24px rgba(214, 62, 92, 0.45);
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .donate-continue:hover { background: var(--donate-hover); transform: translateY(-2px); }
+  .donate-note { font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); margin-top: 14px; text-align: center; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--text);
+    color: rgba(255, 255, 255, 0.7);
+    padding: 56px 0 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+  .footer-brand .logo { color: #fff; margin-bottom: 14px; }
+  .footer-brand p { color: rgba(255, 255, 255, 0.6); font-size: 0.95rem; max-width: 380px; }
+  .footer-col h4 { color: #fff; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; padding: 0; margin: 0; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col a { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; transition: color 0.2s ease; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom {
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  /* ============ ANIMATIONS ============ */
+  [data-animate] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  [data-animate].in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  [data-animate][data-delay="1"].in-view { transition-delay: 0.1s; }
+  [data-animate][data-delay="2"].in-view { transition-delay: 0.2s; }
+  [data-animate][data-delay="3"].in-view { transition-delay: 0.3s; }
+  [data-animate][data-delay="4"].in-view { transition-delay: 0.4s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-animate] { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ============ TOAST / MODAL ============ */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 16px 22px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--secondary);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    z-index: 100;
+    max-width: 360px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast .toast-icon {
+    width: 32px; height: 32px;
+    background: var(--secondary-soft);
+    color: var(--secondary);
+    border-radius: 50%;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  @media (max-width: 540px) { .toast { left: 16px; right: 16px; bottom: 16px; max-width: none; } }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 12, 38, 0.6);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 24px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .modal-backdrop.show { display: flex; opacity: 1; }
+  .modal {
+    background: var(--surface);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    transform: scale(0.96);
+    transition: transform 0.3s ease;
+  }
+  .modal-backdrop.show .modal { transform: scale(1); }
+  .modal .modal-icon {
+    width: 72px; height: 72px;
+    margin: 0 auto 20px;
+    background: var(--secondary-soft);
+    color: var(--secondary);
+    border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .modal h3 { margin-bottom: 12px; }
+  .modal p { color: var(--muted); margin-bottom: 24px; }
+  .modal-close {
+    background: var(--text); color: #fff;
+    padding: 12px 28px;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Primary">
+    <a href="#home" class="logo" aria-label="SafeCompanion Foundation home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      SafeCompanion
+    </a>
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>
+    </button>
+    <div class="nav-links" id="nav-links">
+      <a href="#home">Home</a>
+      <a href="#problem">About Us</a>
+      <a href="#programs">Programs</a>
+      <a href="#contact">Contact</a>
+      <a href="#donate" class="donate-btn">Donate</a>
+    </div>
+  </nav>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <div>
+      <span class="eyebrow" data-animate>
+        <span class="dot"></span>
+        Safety &amp; care for the people we love
+      </span>
+      <h1 data-animate data-delay="1">
+        Building safer days for <span class="accent-word">women</span> and the <span class="accent-word">elders</span> who raised us.
+      </h1>
+      <p class="lead muted" data-animate data-delay="2">
+        SafeCompanion Foundation pairs simple, dignified safety technology with real human support — so women and seniors are never alone when it matters most.
+      </p>
+      <div class="hero-ctas" data-animate data-delay="3">
+        <a href="#programs" class="btn btn-primary">
+          Explore our work
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#donate" class="btn btn-ghost">Become a companion</a>
+      </div>
+      <div class="hero-stats" data-animate data-delay="4">
+        <div class="stat"><div class="num">3,400+</div><div class="label">Check-ins delivered</div></div>
+        <div class="stat"><div class="num">42</div><div class="label">Community partners</div></div>
+        <div class="stat"><div class="num">96%</div><div class="label">Feel safer at home</div></div>
+      </div>
+    </div>
+    <div class="hero-visual" data-animate data-delay="2">
+      <div class="hero-card hero-main-img">
+        <img src="assets/hero-bg.jpg" alt="Hands of diverse women joined together in solidarity" loading="eager">
+      </div>
+      <div class="hero-card hero-floating-badge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3DA39E" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+        Verified safe today
+      </div>
+      <div class="hero-card hero-floating-svg">
+        <div class="label-top">Weekly check-in</div>
+        <div class="label-val">Mrs. Alvarez</div>
+        <svg viewBox="0 0 200 40" style="margin-top:10px; width:100%;">
+          <defs>
+            <linearGradient id="sparkline" x1="0" x2="1">
+              <stop offset="0" stop-color="#7B5BAF"/>
+              <stop offset="1" stop-color="#3DA39E"/>
+            </linearGradient>
+          </defs>
+          <polyline points="0,28 25,22 50,26 75,14 100,18 125,10 150,14 175,6 200,10"
+            fill="none" stroke="url(#sparkline)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="200" cy="10" r="4" fill="#E89B6B"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="section-eyebrow">The problem we&rsquo;re solving</span>
+      <h2>Too many people we love spend too many hours alone, unheard, and unprotected.</h2>
+      <p>One in three women experience harassment or violence in their lifetime. One in four adults over 65 lives in social isolation. The two crises overlap more than most people realize — and the same neighborhoods, families, and lives carry both burdens at once.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card" data-animate data-delay="1">
+        <div class="icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z"/>
+            <path d="M12 8v4M12 16h.01"/>
+          </svg>
+        </div>
+        <h3>Daily safety gaps</h3>
+        <p>Walking home after dark, doctor visits, errands at night — small, ordinary moments women still don&rsquo;t feel safe doing alone.</p>
+      </div>
+      <div class="problem-card" data-animate data-delay="2">
+        <div class="icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M6 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/>
+          </svg>
+        </div>
+        <h3>Senior isolation</h3>
+        <p>43% of seniors report feeling lonely. Many go days without a meaningful conversation — and falls, medication errors, and health declines often go unnoticed.</p>
+      </div>
+      <div class="problem-card" data-animate data-delay="3">
+        <div class="icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/>
+          </svg>
+        </div>
+        <h3>Tech that ignores them</h3>
+        <p>Safety apps and smart devices are built for digital natives, not for grandmothers with reading glasses or daughters texting between night classes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVOLUTION ============ -->
+<section class="evolution" id="evolution">
+  <div class="container evolution-grid">
+    <div class="evolution-illus" data-animate>
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#7B5BAF"/>
+            <stop offset="1" stop-color="#3DA39E"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#E89B6B"/>
+            <stop offset="1" stop-color="#D63E5C"/>
+          </linearGradient>
+        </defs>
+        <!-- Phone -->
+        <rect x="120" y="60" width="160" height="280" rx="28" fill="#fff" stroke="#241C36" stroke-width="3"/>
+        <rect x="135" y="78" width="130" height="220" rx="6" fill="url(#g1)" opacity="0.18"/>
+        <!-- Shield in phone -->
+        <path d="M200 110 L165 130 V175 C165 200 200 230 200 230 C200 230 235 200 235 175 V130 Z"
+          fill="url(#g1)" stroke="#241C36" stroke-width="2.5"/>
+        <path d="M185 175 L195 187 L215 165" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Heart connection -->
+        <circle cx="200" cy="270" r="14" fill="url(#g2)"/>
+        <path d="M200 274 Q193 268 193 263 Q193 258 197 258 Q200 258 200 261 Q200 258 203 258 Q207 258 207 263 Q207 268 200 274 Z" fill="#fff"/>
+        <!-- Orbiting people -->
+        <circle cx="70" cy="130" r="22" fill="#FBE9DA" stroke="#E89B6B" stroke-width="2.5"/>
+        <circle cx="70" cy="120" r="7" fill="#241C36"/>
+        <path d="M55 145 Q70 132 85 145" fill="#241C36"/>
+        <circle cx="330" cy="160" r="22" fill="#DCF1EF" stroke="#3DA39E" stroke-width="2.5"/>
+        <circle cx="330" cy="150" r="7" fill="#241C36"/>
+        <path d="M315 175 Q330 162 345 175" fill="#241C36"/>
+        <circle cx="320" cy="320" r="22" fill="#EEE6FA" stroke="#7B5BAF" stroke-width="2.5"/>
+        <circle cx="320" cy="310" r="7" fill="#241C36"/>
+        <path d="M305 335 Q320 322 335 335" fill="#241C36"/>
+        <!-- Connecting curves -->
+        <path d="M90 135 Q140 90 165 110" fill="none" stroke="#7B5BAF" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M310 165 Q260 120 235 140" fill="none" stroke="#3DA39E" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M300 315 Q240 290 230 265" fill="none" stroke="#E89B6B" stroke-width="2" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+    <div data-animate data-delay="1">
+      <span class="section-eyebrow">From class project to nonprofit</span>
+      <h2 style="margin-bottom: 18px;">A homework assignment grew into something Caroline couldn&rsquo;t let go of.</h2>
+      <p class="muted" style="margin-bottom: 32px;">What began as a high-school Computer Science project — a simple companion app for walking home — became something much bigger after Caroline saw her own grandmother struggle quietly, alone, after a fall.</p>
+      <ol class="timeline">
+        <li>
+          <span class="step-num">1</span>
+          <h4>The first prototype</h4>
+          <p>A small companion-walk app paired with a one-tap check-in button. Built in a sophomore Computer Science class, tested with classmates and their moms.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h4>Listening to seniors</h4>
+          <p>After volunteering at a local senior center, Caroline rebuilt the interface with larger buttons, voice prompts, and family-of-three contact loops instead of one emergency number.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h4>Adding the human layer</h4>
+          <p>Technology alone wasn&rsquo;t enough. SafeCompanion expanded into trained volunteer caller networks, in-person safety workshops, and caregiver education circles.</p>
+        </li>
+        <li>
+          <span class="step-num">4</span>
+          <h4>Becoming a foundation</h4>
+          <p>Today SafeCompanion Foundation operates pilots in three regions, supports 42 community partners, and is working toward a national volunteer companion network by 2028.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROGRAMS ============ -->
+<section class="programs" id="programs">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="section-eyebrow">Programs &amp; initiatives</span>
+      <h2>Six programs. One promise: no one navigates safety alone.</h2>
+      <p>Each program braids the same three threads — gentle technology, trained human companions, and learning that meets people where they live.</p>
+    </div>
+    <div class="programs-grid">
+      <article class="program-card" data-animate data-delay="1">
+        <div class="img-wrap">
+          <img src="assets/program1.jpg" alt="Smiling senior woman receiving warm support" loading="lazy">
+          <span class="tag">Wellness</span>
+        </div>
+        <div class="body">
+          <h3>Sunrise Check-Ins</h3>
+          <p>Volunteer-driven morning calls and visits to seniors living alone. A friendly voice, a wellness question, and a way to flag concerns to family within minutes.</p>
+          <div class="meta">
+            <span><strong>1,200+</strong> seniors enrolled</span>
+            <span>Daily program</span>
+          </div>
+        </div>
+      </article>
+      <article class="program-card" data-animate data-delay="2">
+        <div class="img-wrap">
+          <img src="assets/program2.jpg" alt="Women practicing self defense techniques together" loading="lazy">
+          <span class="tag">Safety</span>
+        </div>
+        <div class="body">
+          <h3>Brave Block Workshops</h3>
+          <p>Free monthly self-defense and situational-awareness classes for women — from teenagers walking to school to retirees on their evening loop.</p>
+          <div class="meta">
+            <span><strong>38</strong> workshops held</span>
+            <span>Monthly</span>
+          </div>
+        </div>
+      </article>
+      <article class="program-card" data-animate data-delay="3">
+        <div class="img-wrap">
+          <img src="assets/program3.jpg" alt="Older woman learning to use a laptop with a guide" loading="lazy">
+          <span class="tag">Education</span>
+        </div>
+        <div class="body">
+          <h3>TechBridge for Elders</h3>
+          <p>Patient one-on-one lessons that teach seniors to use the SafeCompanion app, video-call grandchildren, and spot scam texts before they cost a savings account.</p>
+          <div class="meta">
+            <span><strong>540</strong> learners trained</span>
+            <span>Year-round</span>
+          </div>
+        </div>
+      </article>
+      <article class="program-card" data-animate data-delay="1">
+        <div class="img-wrap">
+          <img src="assets/program4.jpg" alt="Community volunteer helping an older adult" loading="lazy">
+          <span class="tag">Companions</span>
+        </div>
+        <div class="body">
+          <h3>Companion Walks</h3>
+          <p>Pair-up program that matches volunteers with women and seniors who don&rsquo;t want to walk to the bus stop, pharmacy, or appointment alone.</p>
+          <div class="meta">
+            <span><strong>4,800+</strong> walks completed</span>
+            <span>On-demand</span>
+          </div>
+        </div>
+      </article>
+      <article class="program-card" data-animate data-delay="2">
+        <div class="img-wrap">
+          <img src="assets/program5.jpg" alt="Women in a support circle having a conversation" loading="lazy">
+          <span class="tag">Support</span>
+        </div>
+        <div class="body">
+          <h3>Quiet Hours Circle</h3>
+          <p>Confidential, peer-led support groups for women navigating grief, harassment, caregiving, or transitions into later life. Always free, always quiet.</p>
+          <div class="meta">
+            <span><strong>14</strong> active circles</span>
+            <span>Weekly</span>
+          </div>
+        </div>
+      </article>
+      <article class="program-card" data-animate data-delay="3">
+        <div class="img-wrap">
+          <img src="assets/program6.jpg" alt="Caregiver gently holding the hand of a senior" loading="lazy">
+          <span class="tag">Care</span>
+        </div>
+        <div class="body">
+          <h3>Caregiver Co-Op</h3>
+          <p>Skill-share for the daughters, sisters, and neighbors doing the quiet work of caring for aging parents — including respite vouchers and care planning toolkits.</p>
+          <div class="meta">
+            <span><strong>320</strong> caregivers supported</span>
+            <span>Continuous</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPACT ============ -->
+<section class="impact" id="impact">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="section-eyebrow">Our impact</span>
+      <h2>Measurable safety. Quiet, durable change.</h2>
+      <p>We track what matters: did someone feel safer today, were they checked on, did a worry leave the house with them and come home with them?</p>
+    </div>
+    <div class="impact-wrap">
+      <div data-animate data-delay="1">
+        <div class="impact-stats-grid">
+          <div class="impact-stat">
+            <div class="num">96%</div>
+            <div class="label">of participants feel safer in daily routines</div>
+          </div>
+          <div class="impact-stat">
+            <div class="num">3,400+</div>
+            <div class="label">wellness check-ins delivered to seniors</div>
+          </div>
+          <div class="impact-stat">
+            <div class="num">42</div>
+            <div class="label">partner clinics, libraries, and senior centers</div>
+          </div>
+          <div class="impact-stat">
+            <div class="num">$0</div>
+            <div class="label">cost to any woman or senior we serve</div>
+          </div>
+        </div>
+        <h3 style="margin-bottom: 14px; font-size: 1.15rem;">2026&ndash;2028 goals</h3>
+        <ul class="impact-goals">
+          <li>
+            <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>
+            <span>Reach 10,000 active seniors enrolled in Sunrise Check-Ins by end of 2027.</span>
+          </li>
+          <li>
+            <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>
+            <span>Open Brave Block Workshops in 50 high schools and community colleges.</span>
+          </li>
+          <li>
+            <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>
+            <span>Release the SafeCompanion app in Spanish, Mandarin, and Vietnamese.</span>
+          </li>
+          <li>
+            <span class="check-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg></span>
+            <span>Build a national 2,000-volunteer companion network covering 25 metro areas.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="impact-photo" data-animate data-delay="2">
+        <img src="assets/impact.jpg" alt="Senior woman peacefully tending to her garden" loading="lazy">
+        <div class="overlay-quote">
+          <p>&ldquo;I hadn&rsquo;t had a real conversation in eleven days. Now Marisol calls every Tuesday. She knows my dog&rsquo;s name.&rdquo;</p>
+          <span>&mdash; Linda, 78, Sunrise Check-Ins participant</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER ============ -->
+<section class="founder" id="founder">
+  <div class="container">
+    <div class="founder-wrap" data-animate>
+      <div class="founder-photo" id="founder-photo">
+        <!-- Default inline SVG avatar; will be swapped if assets/founder.png exists -->
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Caroline portrait illustration">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#EEE6FA"/>
+              <stop offset="1" stop-color="#FBE9DA"/>
+            </linearGradient>
+          </defs>
+          <rect width="200" height="200" fill="url(#bgGrad)"/>
+          <!-- Hair back -->
+          <path d="M50 90 Q50 40 100 40 Q150 40 150 90 L150 130 Q150 140 140 142 L60 142 Q50 140 50 130 Z" fill="#3a2858"/>
+          <!-- Face -->
+          <ellipse cx="100" cy="100" rx="38" ry="44" fill="#f3d6b8"/>
+          <!-- Hair front -->
+          <path d="M62 88 Q70 60 100 55 Q135 60 138 88 Q132 76 110 76 Q90 76 80 84 Q72 88 62 88 Z" fill="#3a2858"/>
+          <!-- Eyes -->
+          <circle cx="86" cy="100" r="3" fill="#241C36"/>
+          <circle cx="114" cy="100" r="3" fill="#241C36"/>
+          <!-- Smile -->
+          <path d="M88 118 Q100 126 112 118" fill="none" stroke="#241C36" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Blush -->
+          <circle cx="76" cy="112" r="5" fill="#E89B6B" opacity="0.4"/>
+          <circle cx="124" cy="112" r="5" fill="#E89B6B" opacity="0.4"/>
+          <!-- Body / shoulders -->
+          <path d="M40 200 Q40 160 100 158 Q160 160 160 200 Z" fill="#7B5BAF"/>
+          <!-- Collar accent -->
+          <path d="M85 168 L100 180 L115 168" fill="none" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="founder-info">
+        <div class="role">Founder &amp; Executive Director</div>
+        <h2>Caroline</h2>
+        <p class="muted">
+          Caroline is a Computer Science student who started SafeCompanion as a class project after her grandmother fell and lay alone for three hours before anyone knew. What began as a few lines of code became a promise — that no one she loved, or anyone like them, should have to wait that long.
+        </p>
+        <p class="muted">
+          She still writes most of the code. She also still leads the Tuesday calls. Her favorite metric isn&rsquo;t app downloads — it&rsquo;s how many people answer the phone on the first ring.
+        </p>
+        <div class="meta-row">
+          <span class="meta-tag">Computer Science</span>
+          <span class="meta-tag">Student Founder</span>
+          <span class="meta-tag">Caregiver advocate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-head" data-animate>
+      <span class="section-eyebrow">Get in touch</span>
+      <h2>Tell us about someone you love.</h2>
+      <p>Whether you&rsquo;re looking for support, want to volunteer, or have a partnership idea — we read every message ourselves.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info" data-animate>
+        <p>The fastest way to reach us is by email. Volunteer coordinators reply within two business days. Time-sensitive safety concerns are routed within hours.</p>
+        <div class="contact-email-card">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="label-small">Email us</div>
+            <a class="email-val" href="mailto:zhou22334@gmail.com">zhou22334@gmail.com</a>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" id="contact-form" novalidate data-animate data-delay="1">
+        <div class="form-row">
+          <div class="field">
+            <label for="c-name">Your name</label>
+            <input type="text" id="c-name" name="name" required placeholder="Jordan Lee">
+            <div class="form-error">Please share your name.</div>
+          </div>
+          <div class="field">
+            <label for="c-email">Email address</label>
+            <input type="email" id="c-email" name="email" required placeholder="you@email.com">
+            <div class="form-error">Please enter a valid email.</div>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom: 16px;">
+          <label for="c-topic">What are you reaching out about?</label>
+          <select id="c-topic" name="topic">
+            <option>I want to volunteer</option>
+            <option>I need support for a loved one</option>
+            <option>Partnership or community organization</option>
+            <option>Press or media inquiry</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field" style="margin-bottom: 16px;">
+          <label for="c-message">Your message</label>
+          <textarea id="c-message" name="message" required placeholder="Tell us a little about why you&rsquo;re writing&hellip;"></textarea>
+          <div class="form-error">Please write a short message.</div>
+        </div>
+        <button type="submit" class="form-submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DONATE ============ -->
+<section class="donate-section" id="donate">
+  <div class="container">
+    <div class="donate-wrap">
+      <div data-animate>
+        <div class="section-head" style="margin-bottom: 32px;">
+          <span class="section-eyebrow">Support our mission</span>
+          <h2>Every gift becomes a phone call, a walk home, a workshop.</h2>
+          <p>$25 funds one month of Sunrise Check-Ins for a senior. $80 trains a new Companion Walker. $250 sponsors a full Brave Block Workshop. 100% goes to programs — no overhead taken from your gift.</p>
+        </div>
+        <div class="donate-graphic">
+          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="dg1" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#E89B6B"/>
+                <stop offset="1" stop-color="#D63E5C"/>
+              </linearGradient>
+              <linearGradient id="dg2" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity="0.95"/>
+                <stop offset="1" stop-color="#fff" stop-opacity="0.6"/>
+              </linearGradient>
+            </defs>
+            <!-- Hands cupping a heart -->
+            <path d="M40 180 Q60 140 90 145 L150 152 Q170 150 170 160 L170 195 Q170 210 155 210 L55 210 Q40 208 40 195 Z" fill="url(#dg2)" opacity="0.95"/>
+            <path d="M280 180 Q260 140 230 145 L170 152 Q150 150 150 160 L150 195 Q150 210 165 210 L265 210 Q280 208 280 195 Z" fill="url(#dg2)" opacity="0.85"/>
+            <!-- Heart -->
+            <path d="M160 130 Q140 100 120 100 Q95 100 95 130 Q95 150 160 195 Q225 150 225 130 Q225 100 200 100 Q180 100 160 130 Z" fill="url(#dg1)"/>
+            <!-- Sparkles -->
+            <circle cx="80" cy="70" r="3" fill="#fff" opacity="0.8"/>
+            <circle cx="240" cy="60" r="4" fill="#fff" opacity="0.7"/>
+            <circle cx="260" cy="100" r="2" fill="#fff" opacity="0.8"/>
+            <circle cx="60" cy="115" r="2.5" fill="#fff" opacity="0.6"/>
+            <path d="M210 40 L210 50 M205 45 L215 45" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <path d="M50 50 L50 60 M45 55 L55 55" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="donate-card" data-animate data-delay="1">
+        <h3>Make a gift today</h3>
+        <p style="color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-bottom: 22px;">Choose any amount. Recurring gifts power our weekly check-in calls.</p>
+        <div class="amount-grid" role="group" aria-label="Donation amount">
+          <button type="button" class="amount-option" data-amount="25">$25</button>
+          <button type="button" class="amount-option active" data-amount="80">$80</button>
+          <button type="button" class="amount-option" data-amount="250">$250</button>
+          <button type="button" class="amount-option" data-amount="500">$500</button>
+        </div>
+        <input type="number" class="custom-amount" id="custom-amount" placeholder="Or enter a custom amount" min="1">
+        <button type="button" class="donate-continue" id="donate-continue">
+          Continue gift
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align: middle; margin-left: 6px;"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <div class="donate-note">Secured donation flow — no payment collected on this preview.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2L4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6l-8-4z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          SafeCompanion Foundation
+        </div>
+        <p>Building safer days for women and the elders who raised us — through gentle technology, trained companions, and learning that meets people where they live.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#problem">About us</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#impact">Impact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Take action</h4>
+        <ul>
+          <li><a href="#contact">Volunteer</a></li>
+          <li><a href="#contact">Contact us</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="mailto:zhou22334@gmail.com">zhou22334@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="copy-year">2026</span> SafeCompanion Foundation. Made with care by Caroline.
+    </div>
+  </div>
+</footer>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="toast-icon">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12l5 5L20 7"/></svg>
+  </div>
+  <div>
+    <div style="font-weight: 600;">Message sent</div>
+    <div style="font-size: 0.88rem; color: var(--muted);">We&rsquo;ll be in touch within two business days.</div>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="donate-modal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+  <div class="modal">
+    <div class="modal-icon">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/>
+      </svg>
+    </div>
+    <h3 id="modal-title">Thank you, friend.</h3>
+    <p>Your <strong id="modal-amount">$80</strong> gift will fund a new Companion Walker training. We&rsquo;ll send a confirmation email shortly — and a thank-you from Mrs. Alvarez.</p>
+    <button type="button" class="modal-close" id="modal-close">Close</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------- Year ----------
+  document.getElementById('copy-year').textContent = new Date().getFullYear();
+
+  // ---------- Mobile menu ----------
+  var menuToggle = document.querySelector('.menu-toggle');
+  var navLinks = document.getElementById('nav-links');
+  if (menuToggle) {
+    menuToggle.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { navLinks.classList.remove('open'); });
+    });
+  }
+
+  // ---------- Smooth scroll polyfill / fallback ----------
+  function smoothScrollTo(targetY, duration) {
+    var startY = window.scrollY || window.pageYOffset;
+    var diff = targetY - startY;
+    var start;
+    if (!duration) duration = 600;
+    function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function step(ts) {
+      if (!start) start = ts;
+      var elapsed = ts - start;
+      var pct = Math.min(elapsed / duration, 1);
+      window.scrollTo(0, startY + diff * easeInOutCubic(pct));
+      if (elapsed < duration) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  // Detect native smooth-scroll support — only use polyfill if missing
+  var supportsScrollBehavior = 'scrollBehavior' in document.documentElement.style;
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var href = link.getAttribute('href');
+      if (href.length < 2) return;
+      var target = document.querySelector(href);
+      if (!target) return;
+      if (!supportsScrollBehavior) {
+        e.preventDefault();
+        var rect = target.getBoundingClientRect();
+        var navOffset = 88;
+        smoothScrollTo(rect.top + window.scrollY - navOffset, 700);
+      }
+    });
+  });
+
+  // ---------- IntersectionObserver scroll animations ----------
+  var animatedEls = document.querySelectorAll('[data-animate]');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.12 });
+    animatedEls.forEach(function (el) { io.observe(el); });
+  } else {
+    animatedEls.forEach(function (el) { el.classList.add('in-view'); });
+  }
+
+  // ---------- Founder photo runtime check ----------
+  (function () {
+    var holder = document.getElementById('founder-photo');
+    if (!holder) return;
+    var test = new Image();
+    test.onload = function () {
+      // Replace inline svg avatar with the actual founder image
+      holder.innerHTML = '';
+      var img = document.createElement('img');
+      img.src = 'assets/founder.png';
+      img.alt = 'Caroline, founder of SafeCompanion Foundation';
+      img.loading = 'lazy';
+      holder.appendChild(img);
+    };
+    test.onerror = function () { /* keep inline SVG avatar */ };
+    test.src = 'assets/founder.png';
+  })();
+
+  // ---------- Contact form ----------
+  var form = document.getElementById('contact-form');
+  var toast = document.getElementById('toast');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var valid = true;
+      var name = document.getElementById('c-name');
+      var email = document.getElementById('c-email');
+      var msg = document.getElementById('c-message');
+
+      [name, email, msg].forEach(function (input) {
+        input.parentElement.classList.remove('has-error');
+      });
+
+      if (!name.value.trim()) { name.parentElement.classList.add('has-error'); valid = false; }
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRe.test(email.value.trim())) { email.parentElement.classList.add('has-error'); valid = false; }
+      if (!msg.value.trim()) { msg.parentElement.classList.add('has-error'); valid = false; }
+
+      if (!valid) return;
+
+      // Fake submit — show toast and reset
+      toast.classList.add('show');
+      setTimeout(function () { toast.classList.remove('show'); }, 4000);
+      form.reset();
+    });
+  }
+
+  // ---------- Donate flow ----------
+  var amountButtons = document.querySelectorAll('.amount-option');
+  var customAmount = document.getElementById('custom-amount');
+  var modal = document.getElementById('donate-modal');
+  var modalAmount = document.getElementById('modal-amount');
+  var modalClose = document.getElementById('modal-close');
+  var continueBtn = document.getElementById('donate-continue');
+  var selectedAmount = 80;
+
+  amountButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      amountButtons.forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      selectedAmount = parseInt(btn.dataset.amount, 10);
+      if (customAmount) customAmount.value = '';
+    });
+  });
+
+  if (customAmount) {
+    customAmount.addEventListener('input', function () {
+      var v = parseInt(customAmount.value, 10);
+      if (!isNaN(v) && v > 0) {
+        amountButtons.forEach(function (b) { b.classList.remove('active'); });
+        selectedAmount = v;
+      }
+    });
+  }
+
+  if (continueBtn) {
+    continueBtn.addEventListener('click', function () {
+      if (modalAmount) modalAmount.textContent = '$' + selectedAmount.toLocaleString();
+      modal.classList.add('show');
+    });
+  }
+  if (modalClose) {
+    modalClose.addEventListener('click', function () { modal.classList.remove('show'); });
+  }
+  if (modal) {
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) modal.classList.remove('show');
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('show')) {
+      modal.classList.remove('show');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
